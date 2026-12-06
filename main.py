@@ -1,43 +1,43 @@
-"""Entry for make.fun's 'One Emoji for the Market Today'.
+"""One Emoji for the Market Today — entry for make.fun.
 
-The whole entry is the single emoji in TEXT below: one emoji for the
-market today — a roller coaster, because that is what the tape feels
-like after a washout and a relief bounce.
+No words, no numbers, no chart: today's market, read honestly, is
+a roller coaster — the climb everyone photographs, the drop
+everyone feels in their stomach. This program writes exactly one
+emoji, and nothing else, to entry.txt in the output folder.
 """
 
 import os
 
-TEXT = "\U0001f3a2"
-
-OUTPUT_NAME = "entry.txt"
-MAX_CHARS = 280
+READ = "\U0001f3a2"  # roller coaster: up like a thrill, down like one too
+OUT_FILE = "entry.txt"
 
 
-def entry_text():
-    """Return the entry line exactly as it should be read by the judges."""
-    return TEXT
+def the_read():
+    """Return the single emoji, having checked it travels alone.
+
+    A dip, a climb, a loop, and everyone holding on: one symbol
+    is the whole market commentary, so it had better be the
+    right one.
+    """
+    if len(READ) != 1:
+        raise ValueError("the read is exactly one emoji")
+    if READ.strip() != READ:
+        raise ValueError("no whitespace rides along")
+    return READ
 
 
-def write_entry(directory):
-    """Write the entry line into a fresh entry.txt inside directory."""
-    text = entry_text()
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(
-            "entry must be 1 to %d characters, got %d" % (MAX_CHARS, len(text))
-        )
-    if not text.strip():
-        raise ValueError("entry must not be only whitespace")
-    path = os.path.join(directory, OUTPUT_NAME)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text)
+def post(folder):
+    """Write the emoji into folder/entry.txt, UTF-8, nothing more."""
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, OUT_FILE), "w",
+              encoding="utf-8", newline="") as handle:
+        handle.write(the_read())
 
 
 def main():
-    # The harness points MAKEFUN_OUTPUT_DIR at the folder it reads back;
-    # /output is only the local fallback for running the file by hand.
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    write_entry(out)
+    # The harness names the folder through MAKEFUN_OUTPUT_DIR;
+    # /output is the fallback for running this file by hand.
+    post(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
 
 if __name__ == "__main__":
